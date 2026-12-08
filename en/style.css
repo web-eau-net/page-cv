@@ -1,0 +1,312 @@
+:root {
+  --purple-dark: #2a0f52;
+  --purple-mid: #5a2c9c;
+  --purple-light: #d6c2f5;
+  --text: #2b2433;
+  --text-soft: #5d5368;
+  --line: #ddd5e8;
+  --page: #ffffff;
+
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: Seravek, "Gill Sans Nova", Ubuntu, Calibri, "Source Sans Pro", sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 62rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+a {
+  color: var(--purple-mid);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 0.15em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--purple-dark);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1;
+  padding: 0.6rem 1rem;
+  background: var(--page);
+  color: var(--purple-dark);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+  outline-color: var(--purple-light);
+}
+
+/* Header
+   The gradient only turns light in the bottom padding, below the white text,
+   so the text keeps a strong contrast at every screen size. */
+.intro {
+  --fade: clamp(6rem, 16vw, 10rem);
+  padding-block: clamp(3rem, 9vw, 6rem) var(--fade);
+  background: var(--purple-dark) linear-gradient(
+    to bottom,
+    var(--purple-dark),
+    var(--purple-mid) calc(100% - var(--fade)),
+    var(--purple-light)
+  );
+  color: #ffffff;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 2.5rem);
+}
+
+.identity > div {
+  min-width: 0;
+}
+
+.photo {
+  flex: none;
+  width: clamp(5.5rem, 20vw, 11rem);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--purple-light);
+  color: var(--purple-dark);
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 9vw, 6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.intro p {
+  margin-top: 1rem;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  line-height: 1.3;
+}
+
+nav {
+  background: var(--purple-light);
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.75rem;
+  padding-block: 0.5rem;
+  list-style: none;
+}
+
+nav a {
+  display: block;
+  padding-block: 0.6rem;
+  color: var(--purple-dark);
+  font-weight: 600;
+}
+
+/* Sections */
+section {
+  padding-block: clamp(2.5rem, 6vw, 4rem);
+  scroll-margin-top: 1rem;
+}
+
+section + section {
+  border-top: 1px solid var(--line);
+}
+
+h2 {
+  margin-bottom: 1.25rem;
+  color: var(--purple-mid);
+  font-size: 1.75rem;
+}
+
+h3 {
+  font-size: 1.375rem;
+}
+
+.content {
+  max-width: 38rem;
+}
+
+.content > p + p {
+  margin-top: 1rem;
+}
+
+.lead {
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+.entry + .entry {
+  margin-top: 2.5rem;
+}
+
+.meta {
+  margin-top: 0.35rem;
+  color: var(--text-soft);
+}
+
+.entry ul {
+  margin-top: 0.9rem;
+  padding-left: 1.2rem;
+}
+
+.entry li + li {
+  margin-top: 0.4rem;
+}
+
+.entry li::marker {
+  color: var(--purple-mid);
+}
+
+.skills {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.skills dt {
+  font-weight: 700;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 0.2rem 0.8rem;
+  border: 1px solid var(--purple-light);
+  border-radius: 1rem;
+  background: #f3ecfd;
+  color: var(--purple-dark);
+  font-size: 1rem;
+}
+
+.email {
+  font-size: clamp(1.125rem, 4.5vw, 1.75rem);
+  font-weight: 600;
+}
+
+/* Wider screens: section titles move to a left column */
+@media (min-width: 48em) {
+  section {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    column-gap: 3rem;
+  }
+
+  h2 {
+    margin-bottom: 0;
+  }
+
+  .skills > div {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    column-gap: 1.5rem;
+    align-items: baseline;
+  }
+
+  .tags {
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Print or save as PDF */
+@media print {
+  body {
+    font-size: 11pt;
+  }
+
+  nav,
+  .skip-link {
+    display: none;
+  }
+
+  .intro {
+    padding-block: 0 1rem;
+    background: none;
+    color: #000000;
+  }
+
+  h1 {
+    font-size: 30pt;
+  }
+
+  .photo {
+    width: 3cm;
+  }
+
+  section {
+    padding-block: 1rem;
+  }
+
+  .entry {
+    break-inside: avoid;
+  }
+}
