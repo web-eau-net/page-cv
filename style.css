@@ -83,6 +83,27 @@ main:focus {
   color: #ffffff;
 }
 
+.identite {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 2.5rem);
+}
+
+.identite > div {
+  min-width: 0;
+}
+
+/* object-fit recadre la photo sans la déformer si elle n'est pas carrée */
+.photo {
+  flex: none;
+  width: clamp(5.5rem, 18vw, 10rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+}
+
 h1 {
   margin: 0;
   font-size: clamp(2.5rem, 1.5rem + 5vw, 4.5rem);
@@ -192,7 +213,25 @@ dt {
 }
 
 dd {
-  margin: 0.25rem 0 0;
+  margin: 0.5rem 0 0;
+}
+
+.etiquettes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.etiquettes li {
+  padding: 0.2rem 0.75rem;
+  border: 1px solid var(--violet-clair);
+  border-radius: 1rem;
+  background: #f5f3ff;
+  color: var(--violet-fonce);
+  font-size: 0.9375rem;
 }
 
 .email {
@@ -247,6 +286,11 @@ dd {
     padding-block: 0 1rem;
     background: none;
     color: #000000;
+  }
+
+  .photo {
+    width: 3cm;
+    border: 0;
   }
 
   h1 {
