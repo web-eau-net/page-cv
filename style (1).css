@@ -1,0 +1,263 @@
+/* Couleurs et mesures communes */
+:root {
+  --violet-fonce: #2e1065;
+  --violet: #5b21b6;
+  --violet-clair: #c4b5fd;
+  --texte: #241c33;
+  --texte-doux: #5a5069;
+  --filet: #ddd6ea;
+  --fond: #ffffff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 1rem;
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.conteneur {
+  width: 100%;
+  max-width: 60rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* Liens et focus clavier */
+a {
+  color: var(--violet);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Lien d'évitement : visible seulement au clavier */
+.evitement {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.6rem 1rem;
+  background: var(--fond);
+  transform: translateY(-200%);
+}
+
+.evitement:focus {
+  transform: none;
+}
+
+/* En-tête : la partie claire du dégradé occupe les 7 derniers rem,
+   sous le texte, pour que le blanc reste lisible à toutes les tailles. */
+.entete {
+  padding-block: 4rem 8rem;
+  background: var(--violet) linear-gradient(
+    to bottom,
+    var(--violet-fonce) 0,
+    var(--violet) calc(100% - 7rem),
+    var(--violet-clair) 100%
+  );
+  color: #ffffff;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 1.5rem + 5vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.metier {
+  margin: 0.75rem 0 0;
+  font-size: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+}
+
+/* Navigation */
+.navigation {
+  border-bottom: 1px solid var(--filet);
+}
+
+.navigation ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+  margin-block: 0;
+  padding-block: 0.5rem;
+  list-style: none;
+}
+
+.navigation a {
+  display: inline-block;
+  padding-block: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.navigation a:hover {
+  text-decoration: underline;
+}
+
+/* Sections */
+section {
+  padding-block: 2.5rem;
+}
+
+section + section {
+  border-top: 1px solid var(--filet);
+}
+
+h2 {
+  margin: 0 0 1rem;
+  color: var(--violet);
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.1875rem;
+  line-height: 1.35;
+}
+
+section p {
+  max-width: 38rem;
+  margin: 0 0 1rem;
+}
+
+section p:last-child {
+  margin-bottom: 0;
+}
+
+.intro {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+article + article {
+  margin-top: 2rem;
+}
+
+article ul {
+  max-width: 38rem;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+article li + li {
+  margin-top: 0.35rem;
+}
+
+article li::marker {
+  color: var(--violet);
+}
+
+section .details {
+  margin: 0.25rem 0 0.75rem;
+  color: var(--texte-doux);
+}
+
+/* Compétences */
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.5rem;
+  margin: 0;
+}
+
+dt {
+  font-weight: 700;
+}
+
+dd {
+  margin: 0.25rem 0 0;
+}
+
+.email {
+  font-size: clamp(1.125rem, 1rem + 1vw, 1.5rem);
+  font-weight: 600;
+}
+
+.pied {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--filet);
+  color: var(--texte-doux);
+  font-size: 0.9375rem;
+}
+
+.pied p {
+  margin-block: 0;
+}
+
+/* À partir de 768 px : titres à gauche, contenu à droite */
+@media (min-width: 48rem) {
+  section {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    column-gap: 3rem;
+    padding-block: 3.5rem;
+  }
+
+  h2 {
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Impression : CV sobre, sans navigation ni dégradé */
+@media print {
+  body {
+    font-size: 11pt;
+  }
+
+  .evitement,
+  .navigation,
+  .pied {
+    display: none;
+  }
+
+  .entete {
+    padding-block: 0 1rem;
+    background: none;
+    color: #000000;
+  }
+
+  h1 {
+    font-size: 26pt;
+  }
+
+  section {
+    padding-block: 1rem;
+  }
+
+  article {
+    break-inside: avoid;
+  }
+}
