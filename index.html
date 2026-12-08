@@ -11,9 +11,12 @@
   <a class="evitement" href="#contenu">Aller au contenu</a>
 
   <header class="entete">
-    <div class="conteneur">
-      <h1>Camille Martin</h1>
-      <p class="metier">Développeuse web à Rennes</p>
+    <div class="conteneur identite">
+      <img class="photo" src="photo.jpg" alt="Portrait de Camille Martin" width="160" height="160">
+      <div>
+        <h1>Camille Martin</h1>
+        <p class="metier">Développeuse web à Rennes</p>
+      </div>
     </div>
   </header>
 
@@ -68,22 +71,43 @@
 
     <section id="competences" aria-labelledby="titre-competences">
       <h2 id="titre-competences">Compétences</h2>
+      <!-- Une étiquette = un <li>. Les compétences entre crochets sont des exemples. -->
       <dl>
         <div>
           <dt>Interface</dt>
-          <dd>[Ex. : HTML, CSS, JavaScript]</dd>
+          <dd>
+            <ul class="etiquettes">
+              <li>[HTML]</li>
+              <li>[CSS]</li>
+              <li>[JavaScript]</li>
+            </ul>
+          </dd>
         </div>
         <div>
           <dt>Serveur et données</dt>
-          <dd>[Ex. : PHP, SQL]</dd>
+          <dd>
+            <ul class="etiquettes">
+              <li>[PHP]</li>
+              <li>[SQL]</li>
+            </ul>
+          </dd>
         </div>
         <div>
           <dt>Outils</dt>
-          <dd>[Ex. : Git, Figma]</dd>
+          <dd>
+            <ul class="etiquettes">
+              <li>[Git]</li>
+              <li>[Figma]</li>
+            </ul>
+          </dd>
         </div>
         <div>
           <dt>Langues</dt>
-          <dd>[Langues et niveaux]</dd>
+          <dd>
+            <ul class="etiquettes">
+              <li>[Langue et niveau]</li>
+            </ul>
+          </dd>
         </div>
       </dl>
     </section>
